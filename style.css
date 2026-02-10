@@ -1,0 +1,224 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* BODY */
+body {
+    background: #eef3f8;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    color: #111;
+}
+
+/* APP CONTAINER */
+.app {
+    width: 100%;
+    max-width: 900px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ───────── TOP BAR ───────── */
+.top-bar {
+    height: 56px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.95),
+        rgba(255,255,255,0.75)
+    );
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* TITLE */
+.title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #2b2b2b;
+}
+
+/* THEME BUTTON */
+.icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color: #fff;
+    box-shadow: 0 6px 0 #2f8edc;
+    transition: transform 0.15s ease;
+}
+
+.icon-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2f8edc;
+}
+
+/* TOOLTIP BUBBLE */
+.icon-btn::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: -38px;
+    right: 50%;
+    transform: translateX(50%) scale(0.9);
+    background: #111;
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+.icon-btn:hover::after {
+    opacity: 1;
+    transform: translateX(50%) scale(1);
+}
+
+/* ───────── CHAT AREA ───────── */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* MESSAGE BASE */
+.message {
+    display: flex;
+    margin-bottom: 14px;
+    animation: pop 0.18s ease-out;
+}
+
+/* POPUP EFFECT */
+@keyframes pop {
+    from {
+        transform: scale(0.96);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* MESSAGE ALIGNMENT */
+.message.ai {
+    justify-content: flex-start;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+/* MESSAGE BUBBLES */
+.bubble {
+    max-width: 72%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+
+/* AI BUBBLE */
+.message.ai .bubble {
+    background: linear-gradient(135deg, #e6f3ff, #d4ebff);
+    color: #000;
+}
+
+/* USER BUBBLE */
+.message.user .bubble {
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color: #fff;
+}
+
+/* ───────── INPUT AREA ───────── */
+.input-area {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+}
+
+/* INPUT */
+.input-area input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* BUTTONS */
+.input-area button {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color: #fff;
+    box-shadow: 0 6px 0 #2f8edc;
+    transition: transform 0.15s ease;
+}
+
+.input-area button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2f8edc;
+}
+
+/* CLEAR BUTTON */
+#clearBtn {
+    background: linear-gradient(135deg, #999, #777);
+    box-shadow: 0 6px 0 #555;
+}
+
+/* ───────── DARK MODE ───────── */
+body.dark {
+    background: #1e1f22;
+    color: #eee;
+}
+
+body.dark .top-bar {
+    background: linear-gradient(
+        to bottom,
+        rgba(30,31,34,0.96),
+        rgba(30,31,34,0.8)
+    );
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .title {
+    color: #eaeaea;
+}
+
+body.dark .message.ai .bubble {
+    background: #2b2d31;
+    color: #fff;
+}
+
+body.dark .input-area input {
+    background: #2b2d31;
+    color: #fff;
+}
+
+
+
+
